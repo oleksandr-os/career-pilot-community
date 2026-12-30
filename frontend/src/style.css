@@ -1,0 +1,67 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #202f30;
+  background: #f5f4ee;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 1.25rem clamp(1.25rem, 6vw, 6rem);
+  border-bottom: 1px solid #c9cfc6;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #174e45;
+  color: white;
+}
+main { width: min(44rem, calc(100% - 2.5rem)); margin: clamp(3rem, 12vh, 8rem) auto; }
+h1 {
+  font: 500 clamp(2.7rem, 7vw, 5rem)/1.1 Georgia, serif;
+  letter-spacing: -.055em;
+  margin: 0 0 2rem;
+}
+section { background: #fffefa; border: 1px solid #c9cfc6; border-top: 3px solid #174e45; padding: clamp(1.25rem, 4vw, 2rem); }
+.service { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+code { color: #536461; }
+.status { border-radius: 1rem; background: #e9ece8; padding: .35rem .75rem; font: 600 .88rem system-ui, sans-serif; }
+.connected { color: #174e45; background: #dcefe5; }
+.offline { color: #822e16; background: #f8e4db; }
+button {
+  margin-top: 1.75rem;
+  padding: .65rem .95rem;
+  font: inherit;
+  color: white;
+  background: #174e45;
+  border: 0;
+  border-radius: .3rem;
+  cursor: pointer;
+}
+button:disabled { opacity: .65; cursor: wait; }
+button:focus-visible { outline: 3px solid #b05b1c; outline-offset: 4px; }
+main { margin-block: clamp(2rem, 6vh, 4rem); }
+.jobs { display: grid; gap: 1rem; margin-bottom: 1rem; }
+fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 0; padding: 0; border: 0; }
+label { display: grid; gap: .4rem; font-size: .95rem; font-weight: 600; }
+.full { grid-column: 1 / -1; }
+input { min-width: 0; width: 100%; padding: .65rem; font: inherit; font-weight: 400; border: 1px solid #8c9c95; border-radius: .3rem; background: white; }
+input:focus-visible { outline: 2px solid #174e45; }
+.feedback { display: inline-block; margin: .65rem 0 0 .75rem; }
+.jobs ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+.jobs li { display: grid; gap: .25rem; padding: .8rem 0; border-top: 1px solid #c9cfc6; overflow-wrap: anywhere; }
+.jobs li a { color: #174e45; font-weight: 650; text-underline-offset: .2em; }
+.jobs li span { color: #536461; }
+@media (max-width: 32rem) {
+  fieldset { grid-template-columns: 1fr; }
+  .feedback { display: block; margin-left: 0; }
+}
