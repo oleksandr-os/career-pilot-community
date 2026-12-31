@@ -92,7 +92,7 @@ def test_retry_after_partial_write_replays_exact_bytes_offline(environment, monk
         discover(store, Preferences.model_validate_json(prefs.read_bytes()), client)
     prefs.unlink()
     broken.rmdir()
-    attempt = command("retry-delivery", "--date", str(day))
+    attempt = command("retry-delivery", "--date", str(day), "--timezone", zone.key)
     assert attempt.returncode == 0, attempt.stderr
     files = [Path(path).read_bytes() for path in json.loads(attempt.stdout)["files"]]
     assert files == [body.encode() for body in snapshot[:2]]
@@ -230,7 +230,7 @@ def test_email_retry_sends_frozen_snapshot_once(environment, mailbox, monkeypatc
     json_path, md_path = map(Path, files["files"])
     expected_json, expected_md = json_path.read_bytes(), md_path.read_text()
     md_path.unlink()
-    retry_args = ["retry-delivery", "--date", files["date"], "--email-config", str(mailbox)]
+    retry_args = ["retry-delivery", "--date", files["date"], "--timezone", files["timezone"], "--email-config", str(mailbox)]
     code, result = invoke(retry_args)
     assert code == 0 and result["email"]["status"] == "accepted" and not md_path.exists()
     message, = deliveries
