@@ -2,13 +2,36 @@
 
 Search for jobs that fit your location and experience. CareerPilot checks postings against your preferences, compares their requirements with your résumé and accomplishments, and writes a ranked Markdown report you can read locally. It runs from the command line on macOS or Linux with Python 3.12. The search needs no AI provider, account token or web server.
 
-## Try a report before sharing any personal data
+## Start with a private copy
 
 For a private job search, select **[Use this template](https://github.com/oleksandr-os/career-pilot-community/generate) → Create a new repository**, choose **Private**, and create your copy. If you want a public fork, use **Fork** instead. Open **your new repository**, copy its HTTPS URL from **Code**, and run these commands in a terminal. Replace `YOUR-COPY-URL` with that URL. Cloning a private repository requires a GitHub account with access.
 
 ```sh
 git clone YOUR-COPY-URL careerpilot
 cd careerpilot
+```
+
+### Let a coding agent guide you
+
+Open the cloned `careerpilot` folder in Codex, or start `codex` or `claude` from that folder if you already use the corresponding CLI. Another coding agent can follow the same steps if it can read this checkout, run local shell commands and reach the permitted job feeds for live discovery. A GitHub connection alone gives a hosted chat no access to files you add locally under `private/`. Choose an agent and workspace you trust with any report you ask it to read.
+
+**First session.** Paste this into the agent:
+
+> Read README.md and AGENTS.md. Help me set up my private job search. Check for Python 3.12, create the project virtual environment, install the listed dependencies and show me the offline demo. Ask for my target titles, remote hiring regions, hybrid cities, salary floor and timezone, then run `init` with my answers. Show me exactly where to add my résumé and experience bank using my own editor. Pause there until I say the files are ready.
+
+When you have filled both files, send this follow-up in the same workspace:
+
+> My files are ready. Run `run-daily`, check the discovery status, and open the Markdown report it saved. Give me the original links for the strongest matches, the reason each fits, and any missing evidence, location restrictions or unknown pay. If none merit review, tell me why. I’ll choose which postings to pursue.
+
+**On later days**, ask the agent to run the same daily command in this checkout. If today’s report was already delivered, have it read the saved report. Review a specific posting together before requesting a résumé draft. Any submission needs your approval for that posting and exact résumé version. A schedule is a separate opt-in step in the [operator guide](docs/USAGE.md).
+
+Codex and other agents can use the shared [project instructions](AGENTS.md). The [Claude Code instructions](CLAUDE.md) import that same file. You can also follow the commands below directly.
+
+### Run the offline demo yourself
+
+From the cloned folder:
+
+```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt
 .venv/bin/python -m examples.daily_report
@@ -40,6 +63,12 @@ Guided setup starts with the public Jobicy feed across industries and filters ti
 ```
 
 Run `.venv/bin/python -m backend.app.cli boards` to view supported routes. Some sources only support manual import. Source coverage varies by region and occupation. The first-pass relevance count measures role and location fit with compensation checks where data is available. A job can pass that filter and still have a skills gap. [Jobicy feed, attribution and access rules](https://jobicy.com/jobs-rss-feed)
+
+## How it works
+
+The Python CLI runs discovery, scoring and reporting without starting a server. SQLite stores observations and the daily snapshot. The Markdown report and its JSON counterpart use that same snapshot, so a delivery retry can reproduce what the user reviewed. The [synthetic sample report](docs/SAMPLE_REPORT.md) shows how a requirement points back to a specific résumé or experience-bank passage.
+
+FastAPI serves the optional React and TypeScript interface. GitHub Actions runs pytest for the backend, builds the Vite frontend and runs Playwright for browser regressions.
 
 ## Developer checks
 
